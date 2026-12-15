@@ -1,0 +1,20 @@
+{"id": "wdbc-180", "row": 180, "expected": "malignant", "category": "regular"}
+{"id": "wdbc-434", "row": 434, "expected": "benign", "category": "boundary"}
+{"id": "wdbc-14", "row": 14, "expected": "malignant", "category": "boundary"}
+{"id": "wdbc-203", "row": 203, "expected": "malignant", "category": "boundary"}
+{"id": "wdbc-527", "row": 527, "expected": "benign", "category": "regular"}
+{"id": "wdbc-468", "row": 468, "expected": "malignant", "category": "regular"}
+{"id": "wdbc-121", "row": 121, "expected": "malignant", "category": "regular"}
+{"id": "wdbc-340", "row": 340, "expected": "benign", "category": "boundary"}
+{"id": "wdbc-246", "row": 246, "expected": "benign", "category": "regular"}
+{"id": "wdbc-358", "row": 358, "expected": "benign", "category": "regular"}
+{"id": "wdbc-423", "row": 423, "expected": "benign", "category": "boundary"}
+{"id": "wdbc-198", "row": 198, "expected": "malignant", "category": "regular"}
+{"id": "wdbc-526", "row": 526, "expected": "benign", "category": "regular"}
+{"id": "wdbc-363", "row": 363, "expected": "benign", "category": "boundary"}
+{"id": "wdbc-433", "row": 433, "expected": "malignant", "category": "regular"}
+{"id": "wdbc-204", "row": 204, "expected": "benign", "category": "regular"}
+{"id": "wdbc-467", "row": 467, "expected": "benign", "category": "regular"}
+{"id": "wdbc-483", "row": 483, "expected": "benign", "category": "boundary"}
+{"id": "empty", "input": {}, "expected": "invalid", "category": "invalid"}
+{"id": "wrong-type", "input": {"features": ["<script>", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "expected": "invalid", "category": "invalid"}
