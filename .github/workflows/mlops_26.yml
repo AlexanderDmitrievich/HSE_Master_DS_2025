@@ -29,7 +29,7 @@ jobs:
           active=state/breast_cancer/active
           first="$(cat "$active")"
           airflow dags test breast_cancer_release 2026-01-02 --conf '{"shifted": true}' > airflow_home/blocked.log 2>&1 || true
-          rg 'выпуск заблокирован' airflow_home/blocked.log
+          grep -F 'выпуск заблокирован' airflow_home/blocked.log
           test "$(cat "$active")" = "$first"
           airflow dags test breast_cancer_release 2026-01-03
           test "$(cat "$active")" != "$first"
