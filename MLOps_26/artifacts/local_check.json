@@ -1,0 +1,957 @@
+{
+  "results": {
+    "normal": {
+      "baseline": {
+        "version": "baseline",
+        "accuracy": 0.9444444444444444,
+        "invalid_ok": true,
+        "params": {
+          "seed": 42,
+          "threshold": 0.9,
+          "command": "python pipeline.py --offline",
+          "features": "wdbc-30-v1",
+          "shifted": false,
+          "model": "LogisticRegression",
+          "preprocessing": "StandardScaler",
+          "C": 1.0,
+          "max_iter": 1000,
+          "solver": "lbfgs"
+        },
+        "lineage": {
+          "dataset": "sklearn.datasets.load_breast_cancer",
+          "eval_file_sha256": "1b6050db6a2b2443122ac1ddd603365aa0aa4124c326993090af0576912b011d",
+          "train_sha256": "e34c3cb4feba37abc1ce9903f7f374d98f1b735eb2b500e5dcae190bb306f059",
+          "eval_sha256": "920e98412c9a56470c8a1b2ebad832b20c1adce2eeb0adf2f080006800b5f6f1",
+          "code_sha256": "318d1812b7a1c14e185fde16b21864226220934ba2e47edd1393d9a9b1b53237",
+          "git_commit": "d8b461d35243919a195afdafbb6ef705282ba65b",
+          "git_dirty": true,
+          "python": "3.12.7",
+          "packages": {
+            "scikit-learn": "1.9.1",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "joblib": "1.6.0",
+            "fastapi": "0.136.3",
+            "pydantic": "2.14.4"
+          }
+        },
+        "labels": [
+          "benign",
+          "malignant",
+          "invalid"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "cases": [
+          {
+            "id": "wdbc-180",
+            "row": 180,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-434",
+            "row": 434,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-14",
+            "row": 14,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-203",
+            "row": 203,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-527",
+            "row": 527,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-468",
+            "row": 468,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-121",
+            "row": 121,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-340",
+            "row": 340,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-246",
+            "row": 246,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-358",
+            "row": 358,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-423",
+            "row": 423,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-198",
+            "row": 198,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-526",
+            "row": 526,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-363",
+            "row": 363,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-433",
+            "row": 433,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-204",
+            "row": 204,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-467",
+            "row": 467,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-483",
+            "row": 483,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "empty",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          },
+          {
+            "id": "wrong-type",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          }
+        ],
+        "run_id": null,
+        "model_sha256": "9999e7480400f0a2ce2710395db85d6d5bff20d6d81f7e318610954e23d6b82c"
+      },
+      "candidate": {
+        "version": "candidate",
+        "accuracy": 0.9444444444444444,
+        "invalid_ok": true,
+        "params": {
+          "seed": 42,
+          "threshold": 0.9,
+          "command": "python pipeline.py --offline",
+          "features": "wdbc-30-v1",
+          "shifted": false,
+          "model": "GradientBoostingClassifier",
+          "preprocessing": "none",
+          "ccp_alpha": 0.0,
+          "criterion": "deprecated",
+          "learning_rate": 0.1,
+          "loss": "log_loss",
+          "max_depth": 3,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 100,
+          "random_state": 42,
+          "subsample": 1.0,
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "lineage": {
+          "dataset": "sklearn.datasets.load_breast_cancer",
+          "eval_file_sha256": "1b6050db6a2b2443122ac1ddd603365aa0aa4124c326993090af0576912b011d",
+          "train_sha256": "e34c3cb4feba37abc1ce9903f7f374d98f1b735eb2b500e5dcae190bb306f059",
+          "eval_sha256": "920e98412c9a56470c8a1b2ebad832b20c1adce2eeb0adf2f080006800b5f6f1",
+          "code_sha256": "318d1812b7a1c14e185fde16b21864226220934ba2e47edd1393d9a9b1b53237",
+          "git_commit": "d8b461d35243919a195afdafbb6ef705282ba65b",
+          "git_dirty": true,
+          "python": "3.12.7",
+          "packages": {
+            "scikit-learn": "1.9.1",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "joblib": "1.6.0",
+            "fastapi": "0.136.3",
+            "pydantic": "2.14.4"
+          }
+        },
+        "labels": [
+          "benign",
+          "malignant",
+          "invalid"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "cases": [
+          {
+            "id": "wdbc-180",
+            "row": 180,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-434",
+            "row": 434,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-14",
+            "row": 14,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-203",
+            "row": 203,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-527",
+            "row": 527,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-468",
+            "row": 468,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-121",
+            "row": 121,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-340",
+            "row": 340,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-246",
+            "row": 246,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-358",
+            "row": 358,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-423",
+            "row": 423,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-198",
+            "row": 198,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-526",
+            "row": 526,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-363",
+            "row": 363,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-433",
+            "row": 433,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-204",
+            "row": 204,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-467",
+            "row": 467,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-483",
+            "row": 483,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "empty",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          },
+          {
+            "id": "wrong-type",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          }
+        ],
+        "run_id": null,
+        "model_sha256": "e53cd94a027cddbe5fbc551c98c5c02547ea3c93338208b8dbc35a35d1f45edb"
+      }
+    },
+    "shifted": {
+      "baseline": {
+        "version": "baseline",
+        "accuracy": 0.3888888888888889,
+        "invalid_ok": true,
+        "params": {
+          "seed": 42,
+          "threshold": 0.9,
+          "command": "python pipeline.py --offline --shifted",
+          "features": "wdbc-30-v1",
+          "shifted": true,
+          "model": "LogisticRegression",
+          "preprocessing": "StandardScaler",
+          "C": 1.0,
+          "max_iter": 1000,
+          "solver": "lbfgs"
+        },
+        "lineage": {
+          "dataset": "sklearn.datasets.load_breast_cancer",
+          "eval_file_sha256": "1b6050db6a2b2443122ac1ddd603365aa0aa4124c326993090af0576912b011d",
+          "train_sha256": "e34c3cb4feba37abc1ce9903f7f374d98f1b735eb2b500e5dcae190bb306f059",
+          "eval_sha256": "920e98412c9a56470c8a1b2ebad832b20c1adce2eeb0adf2f080006800b5f6f1",
+          "code_sha256": "318d1812b7a1c14e185fde16b21864226220934ba2e47edd1393d9a9b1b53237",
+          "git_commit": "d8b461d35243919a195afdafbb6ef705282ba65b",
+          "git_dirty": true,
+          "python": "3.12.7",
+          "packages": {
+            "scikit-learn": "1.9.1",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "joblib": "1.6.0",
+            "fastapi": "0.136.3",
+            "pydantic": "2.14.4"
+          }
+        },
+        "labels": [
+          "benign",
+          "malignant",
+          "invalid"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "cases": [
+          {
+            "id": "wdbc-180",
+            "row": 180,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-434",
+            "row": 434,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-14",
+            "row": 14,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-203",
+            "row": 203,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-527",
+            "row": 527,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-468",
+            "row": 468,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-121",
+            "row": 121,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-340",
+            "row": 340,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-246",
+            "row": 246,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-358",
+            "row": 358,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-423",
+            "row": 423,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-198",
+            "row": 198,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-526",
+            "row": 526,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-363",
+            "row": 363,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-433",
+            "row": 433,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-204",
+            "row": 204,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-467",
+            "row": 467,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "malignant"
+          },
+          {
+            "id": "wdbc-483",
+            "row": 483,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "malignant"
+          },
+          {
+            "id": "empty",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          },
+          {
+            "id": "wrong-type",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          }
+        ],
+        "run_id": null,
+        "model_sha256": "9999e7480400f0a2ce2710395db85d6d5bff20d6d81f7e318610954e23d6b82c"
+      },
+      "candidate": {
+        "version": "candidate",
+        "accuracy": 0.6111111111111112,
+        "invalid_ok": true,
+        "params": {
+          "seed": 42,
+          "threshold": 0.9,
+          "command": "python pipeline.py --offline --shifted",
+          "features": "wdbc-30-v1",
+          "shifted": true,
+          "model": "GradientBoostingClassifier",
+          "preprocessing": "none",
+          "ccp_alpha": 0.0,
+          "criterion": "deprecated",
+          "learning_rate": 0.1,
+          "loss": "log_loss",
+          "max_depth": 3,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "n_estimators": 100,
+          "random_state": 42,
+          "subsample": 1.0,
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "lineage": {
+          "dataset": "sklearn.datasets.load_breast_cancer",
+          "eval_file_sha256": "1b6050db6a2b2443122ac1ddd603365aa0aa4124c326993090af0576912b011d",
+          "train_sha256": "e34c3cb4feba37abc1ce9903f7f374d98f1b735eb2b500e5dcae190bb306f059",
+          "eval_sha256": "920e98412c9a56470c8a1b2ebad832b20c1adce2eeb0adf2f080006800b5f6f1",
+          "code_sha256": "318d1812b7a1c14e185fde16b21864226220934ba2e47edd1393d9a9b1b53237",
+          "git_commit": "d8b461d35243919a195afdafbb6ef705282ba65b",
+          "git_dirty": true,
+          "python": "3.12.7",
+          "packages": {
+            "scikit-learn": "1.9.1",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "joblib": "1.6.0",
+            "fastapi": "0.136.3",
+            "pydantic": "2.14.4"
+          }
+        },
+        "labels": [
+          "benign",
+          "malignant",
+          "invalid"
+        ],
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "cases": [
+          {
+            "id": "wdbc-180",
+            "row": 180,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-434",
+            "row": 434,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-14",
+            "row": 14,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-203",
+            "row": 203,
+            "expected": "malignant",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-527",
+            "row": 527,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-468",
+            "row": 468,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-121",
+            "row": 121,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-340",
+            "row": 340,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-246",
+            "row": 246,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-358",
+            "row": 358,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-423",
+            "row": 423,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-198",
+            "row": 198,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-526",
+            "row": 526,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-363",
+            "row": 363,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-433",
+            "row": 433,
+            "expected": "malignant",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-204",
+            "row": 204,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-467",
+            "row": 467,
+            "expected": "benign",
+            "category": "regular",
+            "predicted": "benign"
+          },
+          {
+            "id": "wdbc-483",
+            "row": 483,
+            "expected": "benign",
+            "category": "boundary",
+            "predicted": "benign"
+          },
+          {
+            "id": "empty",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          },
+          {
+            "id": "wrong-type",
+            "expected": "invalid",
+            "category": "invalid",
+            "predicted": "invalid"
+          }
+        ],
+        "run_id": null,
+        "model_sha256": "e53cd94a027cddbe5fbc551c98c5c02547ea3c93338208b8dbc35a35d1f45edb"
+      }
+    }
+  },
+  "blocked": "candidate: 0.6111 < 0.9000; выпуск заблокирован",
+  "releases": {
+    "first": "078481c7568f42cba664e8f379319037",
+    "repeat": "8c30abf4ffd34731ad2d66478b09a611",
+    "rollback_served": "078481c7568f42cba664e8f379319037"
+  },
+  "requests": [
+    {
+      "request_id": "79110506d9644583bf8731eebd6c21f1",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 200,
+      "latency_ms": 1.833,
+      "label": null
+    },
+    {
+      "request_id": "e4d52ef17f7e4c2f8fb77a7e83092b17",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 200,
+      "latency_ms": 0.881,
+      "label": null
+    },
+    {
+      "request_id": "806d91df200541c1a9a824da5d52db85",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 200,
+      "latency_ms": 6.23,
+      "label": "malignant"
+    },
+    {
+      "request_id": "a5b55f44bbeb4e3ca3be2ed5588d8711",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 422,
+      "latency_ms": 3.304,
+      "label": null
+    },
+    {
+      "request_id": "beba83632be741c4912287240ce41a60",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 422,
+      "latency_ms": 0.89,
+      "label": null
+    },
+    {
+      "request_id": "b5470b80322c40dbaf299b776224e7b6",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 422,
+      "latency_ms": 0.676,
+      "label": null
+    },
+    {
+      "request_id": "23d8b8203d674afc91c61ffa76d2303e",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 422,
+      "latency_ms": 0.635,
+      "label": null
+    },
+    {
+      "request_id": "abdf36c1286a45d1b0475cbd19c048d1",
+      "version": "8c30abf4ffd34731ad2d66478b09a611",
+      "status": 422,
+      "latency_ms": 1.074,
+      "label": null
+    },
+    {
+      "request_id": "6d0f2a00b47d45efbce5f4a65dc1783c",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 200,
+      "latency_ms": 0.739,
+      "label": null
+    },
+    {
+      "request_id": "33d4d918e95e44e696d13db2a410d3cb",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 200,
+      "latency_ms": 0.612,
+      "label": null
+    },
+    {
+      "request_id": "08f4093186a341e3a8be310da0fac59a",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 200,
+      "latency_ms": 2.212,
+      "label": "malignant"
+    },
+    {
+      "request_id": "31de748834bc499a8465a26288f4c803",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 422,
+      "latency_ms": 0.813,
+      "label": null
+    },
+    {
+      "request_id": "5b6c2e73973744d69d53d450f52f7e36",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 422,
+      "latency_ms": 0.844,
+      "label": null
+    },
+    {
+      "request_id": "6ad012c524154443a7a6289475b77c61",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 422,
+      "latency_ms": 0.989,
+      "label": null
+    },
+    {
+      "request_id": "635aa6a07bac41da9bb1e1ff308febc6",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 422,
+      "latency_ms": 0.699,
+      "label": null
+    },
+    {
+      "request_id": "4bbdfb4f1c9b4d05b79247f58cfb6ba9",
+      "version": "078481c7568f42cba664e8f379319037",
+      "status": 422,
+      "latency_ms": 0.716,
+      "label": null
+    }
+  ],
+  "request_summary": {
+    "count": 16,
+    "status_422": 10,
+    "status_5xx": 0,
+    "median_ms": 0.8625,
+    "max_ms": 6.23
+  }
+}

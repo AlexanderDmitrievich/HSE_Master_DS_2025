@@ -1,0 +1,46 @@
+# Новое: CI повторяет локальные тесты и запускает тот же quality gate.
+name: Tests and quality gate
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MLOps_26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python pipeline.py --offline --gate-only
+      - name: MLflow and Airflow
+        env:
+          AIRFLOW_HOME: ${{ github.workspace }}/MLOps_26/airflow_home
+          AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/MLOps_26/dags
+          AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+        run: |
+          python -m pip install "apache-airflow==2.10.5" --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt
+          python -m pip install "apache-airflow==2.10.5" -r requirements.txt
+          python -m pip check
+          airflow db migrate
+          airflow dags test breast_cancer_release 2026-01-01
+          active=state/breast_cancer/active
+          first="$(cat "$active")"
+          airflow dags test breast_cancer_release 2026-01-02 --conf '{"shifted": true}' > airflow_home/blocked.log 2>&1 || true
+          grep -F 'выпуск заблокирован' airflow_home/blocked.log
+          test "$(cat "$active")" = "$first"
+          airflow dags test breast_cancer_release 2026-01-03
+          test "$(cat "$active")" != "$first"
+          test -f "state/breast_cancer/releases/$first/model.joblib"
+          python -c 'from pipeline import tracking; versions = tracking().MlflowClient().search_model_versions(); assert len(versions) == 2 and all(v.run_id for v in versions)'
+      - name: Docker smoke-test
+        run: |
+          docker build -t wdbc-mlops:1 .
+          docker run -d --name wdbc -p 127.0.0.1:8000:8000 -v "$PWD/state/breast_cancer:/state:ro" wdbc-mlops:1
+          trap 'docker logs wdbc; docker rm -f wdbc' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
+          request="$(python -c 'import json; from sklearn.datasets import load_breast_cancer; print(json.dumps({"features": load_breast_cancer().data[180].tolist()}))')"
+          curl -fsS http://127.0.0.1:8000/version
+          curl -fsS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d "$request" | python -c 'import json, sys; assert json.load(sys.stdin)["label"] == "malignant"'

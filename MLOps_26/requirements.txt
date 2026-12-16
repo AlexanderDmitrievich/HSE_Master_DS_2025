@@ -1,0 +1,17 @@
+# ml_service_lesson/requirements.txt — фиксируем версии сервиса.
+fastapi==0.115.12
+uvicorn==0.34.2
+# ML_OPS_семинар_1 (1).ipynb, ячейки 3 и 6 — фиксируем MLflow и зависимости модели.
+mlflow==2.22.0
+scikit-learn==1.4.2
+numpy==1.26.4
+scipy==1.13.1
+joblib==1.4.2
+# Новое: pytest и HTTP-клиент для автоматической проверки API.
+pytest==7.4.4
+httpx==0.26.0
+# На Intel Mac используем версию с готовым wheel для macOS 10.15 и Python 3.12.
+pyarrow==17.0.0; sys_platform == "darwin" and platform_machine == "x86_64"
+
+# SQLAlchemy 1.4 совместим с MLflow 2.22 и Airflow 2.10.
+sqlalchemy==1.4.54

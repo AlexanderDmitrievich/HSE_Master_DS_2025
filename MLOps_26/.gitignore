@@ -1,0 +1,9 @@
+# Новое: исключаем локальные секреты, окружение и результаты запусков.
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+state/
+airflow_home/
+mlruns/
+.ipynb_checkpoints/
