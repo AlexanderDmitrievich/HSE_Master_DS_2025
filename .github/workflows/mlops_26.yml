@@ -40,7 +40,7 @@ jobs:
           docker build -t wdbc-mlops:1 .
           docker run -d --name wdbc -p 127.0.0.1:8000:8000 -v "$PWD/state/breast_cancer:/state:ro" wdbc-mlops:1
           trap 'docker logs wdbc; docker rm -f wdbc' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
+          curl -fsS --retry 10 --retry-connrefused --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
           request="$(python -c 'import json; from sklearn.datasets import load_breast_cancer; print(json.dumps({"features": load_breast_cancer().data[180].tolist()}))')"
           curl -fsS http://127.0.0.1:8000/version
           curl -fsS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d "$request" | python -c 'import json, sys; assert json.load(sys.stdin)["label"] == "malignant"'
