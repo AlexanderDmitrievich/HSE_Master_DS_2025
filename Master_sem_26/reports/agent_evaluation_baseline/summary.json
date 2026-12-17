@@ -1,0 +1,8 @@
+{
+  "version": "before_mandatory_focus_search",
+  "completed_cases": 2,
+  "passed": 0,
+  "stopped_early": "Two real failures triggered an implementation correction; remaining baseline cases were not completed.",
+  "input_tokens": 8156,
+  "output_tokens": 262
+}

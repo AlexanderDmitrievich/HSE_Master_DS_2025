@@ -1,0 +1,4 @@
+{
+  "contract_required_categories": ["IT", "rent", "services"],
+  "require_separate_roles": true
+}

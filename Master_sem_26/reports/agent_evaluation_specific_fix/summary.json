@@ -1,0 +1,14 @@
+{
+  "model": "qwen3:4b",
+  "cases": 1,
+  "passed": 1,
+  "input_tokens": 673,
+  "output_tokens": 153,
+  "results": [
+    {
+      "case": "specific",
+      "passed": true,
+      "seconds": 35.148
+    }
+  ]
+}

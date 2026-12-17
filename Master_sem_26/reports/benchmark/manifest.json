@@ -1,0 +1,32 @@
+{
+  "generator": "holdout_v1_gamma_mixture",
+  "count": 5000,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "sizes": [
+    30,
+    100
+  ],
+  "model_seed": 42,
+  "n_estimators": 200,
+  "config": {
+    "contract_required_categories": [
+      "IT",
+      "rent",
+      "services"
+    ],
+    "require_separate_roles": true
+  },
+  "python": "3.12.7",
+  "sklearn": "1.10.0",
+  "sha256": {
+    "101": "64e42d223d3188b39f3339f2bb39f02d670df517d897f0a0eaa3c8c23b5cabb6",
+    "202": "b7108622b1c8c5aac8bd54e5f05290bdd28330ada6ec64a3d5f61b0464c6ddba",
+    "303": "21daaed4e6ff797a41a5f5f992a5d6384a146cea52421ccaef2d87ac2a07beea"
+  },
+  "evaluation": "retrospective_transductive_no_parameter_tuning",
+  "rules_tie_break": "payment_id ASC; fill to K with unflagged IDs when necessary"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "k": 30,
+    "method": "rules",
+    "mean_precision": 1.0,
+    "mean_recall": 0.375,
+    "min_coverage": 3,
+    "max_coverage": 3
+  },
+  {
+    "k": 30,
+    "method": "ml",
+    "mean_precision": 0.6888888888888888,
+    "mean_recall": 0.25833333333333336,
+    "min_coverage": 2,
+    "max_coverage": 2
+  },
+  {
+    "k": 30,
+    "method": "hybrid",
+    "mean_precision": 1.0,
+    "mean_recall": 0.375,
+    "min_coverage": 3,
+    "max_coverage": 3
+  },
+  {
+    "k": 30,
+    "method": "random",
+    "mean_precision": 0.022222222222222223,
+    "mean_recall": 0.008333333333333333,
+    "min_coverage": 0,
+    "max_coverage": 2
+  },
+  {
+    "k": 100,
+    "method": "rules",
+    "mean_precision": 0.5,
+    "mean_recall": 0.625,
+    "min_coverage": 3,
+    "max_coverage": 3
+  },
+  {
+    "k": 100,
+    "method": "ml",
+    "mean_precision": 0.3133333333333333,
+    "mean_recall": 0.39166666666666666,
+    "min_coverage": 3,
+    "max_coverage": 3
+  },
+  {
+    "k": 100,
+    "method": "hybrid",
+    "mean_precision": 0.8000000000000002,
+    "mean_recall": 1.0,
+    "min_coverage": 5,
+    "max_coverage": 5
+  },
+  {
+    "k": 100,
+    "method": "random",
+    "mean_precision": 0.023333333333333334,
+    "mean_recall": 0.029166666666666664,
+    "min_coverage": 1,
+    "max_coverage": 3
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "model": "qwen3:4b",
+  "cases": 6,
+  "passed": 5,
+  "input_tokens": 6679,
+  "output_tokens": 929,
+  "results": [
+    {
+      "case": "duplicates",
+      "passed": true,
+      "seconds": 51.305
+    },
+    {
+      "case": "roles",
+      "passed": true,
+      "seconds": 66.07
+    },
+    {
+      "case": "largest",
+      "passed": true,
+      "seconds": 68.063
+    },
+    {
+      "case": "specific",
+      "passed": false,
+      "seconds": 80.427
+    },
+    {
+      "case": "no_controls",
+      "passed": true,
+      "seconds": 25.585
+    },
+    {
+      "case": "unsupported_filter",
+      "passed": true,
+      "seconds": 81.54
+    }
+  ]
+}
